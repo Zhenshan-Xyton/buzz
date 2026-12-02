@@ -405,6 +405,8 @@ and managing existing ones. So on a relay rolled back to this release,
 clients hide the groups it still stores and enforces. An older relay refuses
 `channel_type=group`.
 
+The CLI manages groups with `buzz groups create|list|get|update|add|remove`.
+
 ### Group Discovery
 
 The relay emits NIP-29 group state events when channels are created, updated, or membership changes.
