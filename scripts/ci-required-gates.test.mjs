@@ -81,6 +81,7 @@ for (const gate of gates) {
     assert.equal(shouldRun("success"), false);
     assert.equal(shouldRun("success", true, "pull_request", "success"), true);
     assert.equal(shouldRun("success", false, "push", "success"), true);
+    assert.equal(shouldRun("success", true, "merge_group", "success"), true);
     assert.equal(check("success", "success"), 0);
     for (const result of ["", "failure", "cancelled", "skipped"]) {
       assert.notEqual(check("success", result), 0);
@@ -143,5 +144,9 @@ test("desktop gate selects jobs per changed-path input", () => {
     Object.keys(desktopJobs).sort(),
   );
   assert.deepEqual(selected("push", {}), Object.keys(desktopJobs).sort());
+  assert.deepEqual(
+    selected("merge_group", { rust: true, desktop: true, desktop_rust: true }),
+    Object.keys(desktopJobs).sort(),
+  );
   assert.deepEqual(selected("pull_request", {}), []);
 });
