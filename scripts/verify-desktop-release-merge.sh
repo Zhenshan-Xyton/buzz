@@ -24,7 +24,7 @@ required_checks=(
   "Desktop E2E Relay:15368"
   "Relay E2E:15368"
   "Desktop Build (macOS):15368"
-  "DCO Check:1455659"
+  "DCO Check:15368"
   "Desktop Release Candidate:15368"
 )
 

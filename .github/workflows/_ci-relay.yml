@@ -82,7 +82,7 @@ jobs:
           workspaces: |
             .
             desktop/src-tauri
-          save-if: ${{ github.event_name != 'pull_request' && matrix.artifact == 'postgres-tests' }}
+          save-if: ${{ github.event_name == 'push' && matrix.artifact == 'postgres-tests' }}
       # Cache rustc outputs for unchanged workspace crates. Trusted pushes write;
       # the bounded PR 5224 trial writes only to its isolated merge-ref scope.
       - name: Set up sccache
@@ -710,7 +710,7 @@ jobs:
       - uses: $/.github/actions/setup
       - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32
         with:
-          save-if: ${{ github.event_name != 'pull_request' }}
+          save-if: ${{ github.event_name == 'push' }}
       # Reuse the relay + git-credential-nostr built by Desktop E2E Relay
       # instead of compiling them a second time.
       - name: Download relay binary

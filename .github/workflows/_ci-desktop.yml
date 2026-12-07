@@ -125,7 +125,7 @@ jobs:
         with:
           workspaces: desktop/src-tauri
           shared-key: ${{ matrix.cache }}
-          save-if: ${{ matrix.save-cache && github.event_name != 'pull_request' }}
+          save-if: ${{ matrix.save-cache && github.event_name == 'push' }}
       # A degraded Ubuntu mirror serves .debs at ~50 KB/s, and the ~62 MB
       # Tauri download (one 25.5 MB libwebkit2gtk .deb) then outlasts every
       # ci-apt-retry.sh attempt. Cache the .debs in the Actions cache so the
