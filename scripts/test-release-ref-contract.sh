@@ -135,9 +135,9 @@ JSON
 # DCO alone may complete just after merge, inside its explicit five-minute bound.
 dco_fixture() {
   local expected="$1" completed="$2" actual
-  if jq -e --arg name "DCO Check" --argjson integration_id 15368 --arg merged_at 2026-01-02T00:00:00Z \
+  if jq -e --arg name "DCO Check" --argjson integration_id 1455659 --arg merged_at 2026-01-02T00:00:00Z \
     -f "$required_check_filter" >/dev/null <<JSON
-[{"check_runs":[{"id":200,"check_suite":{"id":20},"name":"DCO Check","app":{"id":15368},"status":"completed","conclusion":"success","started_at":"$completed","completed_at":"$completed"}]}]
+[{"check_runs":[{"id":200,"check_suite":{"id":20},"name":"DCO Check","app":{"id":1455659},"status":"completed","conclusion":"success","started_at":"$completed","completed_at":"$completed"}]}]
 JSON
   then actual=pass; else actual=fail; fi
   [[ "$actual" == "$expected" ]] || { echo "DCO completion $completed expected $expected" >&2; exit 1; }
