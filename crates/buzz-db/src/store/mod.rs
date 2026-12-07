@@ -2,6 +2,8 @@
 
 /// Explicit deployment-global admin report reads.
 pub mod admin_moderation;
+/// Group ownership of agent keys (NIP-OA).
+pub mod agent_binding;
 /// Community-scoped authentication allowlist persistence.
 pub mod allowlist;
 /// API token storage and lookup.
@@ -141,6 +143,9 @@ mod channel_name_postgres_tests;
 
 #[cfg(test)]
 mod admission_postgres_tests;
+
+#[cfg(test)]
+mod agent_binding_postgres_tests;
 
 #[cfg(test)]
 mod reference_check_postgres_tests;
