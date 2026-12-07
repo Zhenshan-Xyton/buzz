@@ -1730,20 +1730,28 @@ mod postgres_tests {
                 );
             }
         }
-        // The listed-name index (0083) is compared on its own for that reason.
-        let listed_name = |shapes: Vec<(String, String, String)>| {
+        // The listed-name (0083) and default-channel (0117) indexes are
+        // compared on their own for that reason.
+        let checked_channel_indexes = |shapes: Vec<(String, String, String)>| {
             shapes
                 .into_iter()
-                .filter(|(name, _, _)| name == "idx_channels_listed_name")
+                .filter(|(name, _, _)| {
+                    name == "idx_channels_listed_name" || name == "idx_channels_auto_join"
+                })
                 .collect::<Vec<_>>()
         };
-        let desired_listed_name = listed_name(index_shapes(&desired, "channels").await);
-        assert_eq!(desired_listed_name.len(), 1, "desired state has the index");
+        let desired_channel_indexes =
+            checked_channel_indexes(index_shapes(&desired, "channels").await);
         assert_eq!(
-            desired_listed_name,
-            listed_name(index_shapes(&migrated, "channels").await),
-            "idx_channels_listed_name parity mismatch: update \
-             schema/tables/public/channels.sql to match migration 0083"
+            desired_channel_indexes.len(),
+            2,
+            "desired state has both indexes"
+        );
+        assert_eq!(
+            desired_channel_indexes,
+            checked_channel_indexes(index_shapes(&migrated, "channels").await),
+            "channels index parity mismatch: update schema/tables/public/channels.sql \
+             to match migrations 0083 and 0117"
         );
         assert_eq!(
             events_key_defs(&desired).await,
