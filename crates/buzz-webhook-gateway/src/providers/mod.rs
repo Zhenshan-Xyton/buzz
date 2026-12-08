@@ -7,8 +7,11 @@ use chrono::{DateTime, Duration, Utc};
 
 /// GitHub webhook verification.
 pub mod github;
+/// Internal service webhook verification.
+pub mod internal;
 /// PagerDuty v3 webhook verification.
 pub mod pagerduty;
+mod signed_event;
 
 /// Upper bound on a provider delivery id; longer values are malformed.
 pub const MAX_DELIVERY_ID_BYTES: usize = 256;
@@ -65,6 +68,7 @@ pub trait ProviderAdapter: Send + Sync {
 pub fn adapter(provider: Provider) -> &'static dyn ProviderAdapter {
     match provider {
         Provider::Github => &github::GitHub,
+        Provider::Internal => &internal::Internal,
         Provider::Pagerduty => &pagerduty::PagerDuty,
     }
 }
